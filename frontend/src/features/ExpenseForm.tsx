@@ -4,9 +4,9 @@
 
 import React from "react";
 import { ExpenseFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
-import { TextField, SelectBox, Button } from "../vibes";
+import { TextField, SelectBox, Button } from "../components/ui";
 import { useExpenseForm } from "../hooks/useExpenseForm";
+import { useCategoryFetching } from "../hooks/useCategoryFetching";
 
 interface ExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -27,6 +27,10 @@ export function ExpenseForm({
       onSubmit,
     });
 
+    console.log(formData, errors, "HERERER")
+
+  const [categoryListFetching, categoryList] = useCategoryFetching();
+
   const formStyle: React.CSSProperties = {
     display: "flex",
     flexDirection: "column",
@@ -39,7 +43,7 @@ export function ExpenseForm({
     marginTop: "0.5rem",
   };
 
-  const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
+  const categoryOptions = categoryList.map((category) => ({
     value: category,
     label: category,
   }));
@@ -68,7 +72,23 @@ export function ExpenseForm({
         fullWidth
         required
       />
-
+      {
+        categoryListFetching ? <TextField
+          label="Category"
+          value={"Loading. . ."}
+          disabled
+          fullWidth
+          required
+        /> : <SelectBox
+          label="Category"
+          options={categoryOptions}
+          value={formData.category}
+          onChange={(e) => handleChange("category", e.target.value)}
+          error={errors.category}
+          fullWidth
+          required
+        />
+      }
       <SelectBox
         label="Category"
         options={categoryOptions}

@@ -42,3 +42,11 @@ export interface DayExpenses {
   expenses: Expense[];
   total: number;
 }
+
+export interface Category {
+  name: string;
+}
+
+export interface CategoryFormData{
+  name: string;
+}

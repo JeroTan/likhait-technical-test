@@ -1,24 +1,22 @@
 /**
- * Reusable SelectBox component
+ * Reusable TextField component
  */
 
 import React from "react";
-import { COLORS } from "../constants/colors";
+import { COLORS } from "../../constants/colors";
 
-interface SelectBoxProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+interface TextFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   fullWidth?: boolean;
-  options: Array<{ value: string; label: string }>;
 }
 
-export function SelectBox({
+export function TextField({
   label,
   error,
   fullWidth = false,
-  options,
   ...props
-}: SelectBoxProps) {
+}: TextFieldProps) {
   const containerStyle: React.CSSProperties = {
     display: "flex",
     flexDirection: "column",
@@ -32,7 +30,7 @@ export function SelectBox({
     color: COLORS.text.primary,
   };
 
-  const selectStyle: React.CSSProperties = {
+  const inputStyle: React.CSSProperties = {
     padding: "0.5rem 0.75rem",
     fontSize: "1rem",
     border: `1px solid ${error ? COLORS.danger : COLORS.border}`,
@@ -41,7 +39,6 @@ export function SelectBox({
     transition: "border-color 0.2s",
     backgroundColor: COLORS.background.main,
     color: COLORS.text.primary,
-    cursor: "pointer",
   };
 
   const errorStyle: React.CSSProperties = {
@@ -53,14 +50,7 @@ export function SelectBox({
   return (
     <div style={containerStyle}>
       {label && <label style={labelStyle}>{label}</label>}
-      <select style={selectStyle} {...props}>
-        <option value="">Select...</option>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <input style={inputStyle} {...props} />
       {error && <span style={errorStyle}>{error}</span>}
     </div>
   );

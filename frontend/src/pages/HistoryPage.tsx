@@ -1,18 +1,21 @@
-import React, { useState, useEffect } from "react";
-import { getExpenses, createExpense } from "../services/api";
-import { Expense, ExpenseFormData } from "../types";
-import YearNavigation from "../components/YearNavigation";
-import { MonthNavigation } from "../components/MonthNavigation";
-import CategoryBreakdown from "../components/CategoryBreakdown";
-import { CalendarExpenseTable } from "../components/CalendarExpenseTable";
-import { ExpenseForm } from "../components/ExpenseForm";
-import { Modal, Button } from "../vibes";
+import React, { useState, useEffect, useMemo } from "react";
+import { getExpenses, createExpense, createCategory } from "../services/api";
+import { CategoryFormData, Expense, ExpenseFormData } from "../types";
+import YearNavigation from "../features/YearNavigation";
+import { MonthNavigation } from "../features/MonthNavigation";
+import CategoryBreakdown from "../features/CategoryBreakdown";
+import { CalendarExpenseTable } from "../features/CalendarExpenseTable";
+import { ExpenseForm } from "../features/ExpenseForm";
+import { Modal, Button } from "../components/ui";
 import { COLORS } from "../constants/colors";
+import { Plus } from "lucide-react"
+import { CategoryForm } from "../features/CategoryForm";
 
 const HistoryPage: React.FC = () => {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalAddExpenseOpen, setIsModalAddExpenseOpen] = useState(false);
+  const [isModalAddCategoryOpen, setIsModalAddCategoryOpen] = useState(false);
 
   // Get year and month from URL params, default to current date if not provided
   const getInitialYearMonth = () => {
@@ -74,13 +77,23 @@ const HistoryPage: React.FC = () => {
   const handleAddExpense = async (data: ExpenseFormData) => {
     try {
       await createExpense(data);
-      setIsModalOpen(false);
+      setIsModalAddExpenseOpen(false);
       fetchExpenses();
     } catch (error) {
       console.error("Error creating expense:", error);
       throw error;
     }
   };
+
+  const handleAddCategory = async (data: CategoryFormData)=>{
+    try {
+      await createCategory(data);
+      setIsModalAddCategoryOpen(false);
+    }catch(error){
+      console.log("Error creating category", error);
+      throw error;
+    }
+  }
 
   // Calculate category breakdown
   const categoryData = expenses.reduce(
@@ -138,6 +151,11 @@ const HistoryPage: React.FC = () => {
     color: COLORS.secondary.s08,
   };
 
+  const navButtonContainersStyle = useMemo(()=>({
+    display: "inline-flex",
+    gap: "8px",
+  }), []);
+
   return (
     <div style={pageStyle}>
       <div style={headerStyle}>
@@ -148,9 +166,14 @@ const HistoryPage: React.FC = () => {
             onYearChange={handleYearChange}
           />
         </div>
-        <Button variant="primary" onClick={() => setIsModalOpen(true)}>
-          Add Expense
-        </Button>
+        <div className="inline-flex sm-gri" style={navButtonContainersStyle}>
+          <Button variant="primary" onClick={() => setIsModalAddExpenseOpen(true)}>
+            <Plus /> Expense
+          </Button>
+          <Button variant="ghost" onClick={() => setIsModalAddCategoryOpen(true)}>
+            <Plus /> Category
+          </Button>
+        </div>
       </div>
 
       <MonthNavigation
@@ -180,13 +203,23 @@ const HistoryPage: React.FC = () => {
       </div>
 
       <Modal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        isOpen={isModalAddExpenseOpen}
+        onClose={() => setIsModalAddExpenseOpen(false)}
         title="Add New Expense"
       >
         <ExpenseForm
           onSubmit={handleAddExpense}
-          onCancel={() => setIsModalOpen(false)}
+          onCancel={() => setIsModalAddExpenseOpen(false)}
+        />
+      </Modal>
+      <Modal
+        isOpen={isModalAddCategoryOpen}
+        onClose={() => setIsModalAddCategoryOpen(false)}
+        title="Add New Category"
+      >
+        <CategoryForm 
+          onSubmit={handleAddCategory}
+          onCancel={() => setIsModalAddCategoryOpen(false)}
         />
       </Modal>
     </div>
