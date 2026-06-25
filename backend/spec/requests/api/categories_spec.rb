@@ -22,4 +22,41 @@ RSpec.describe "Api::Categories", type: :request do
       expect(json.map { |c| c["name"] }).to eq([ "Food", "Supplies", "Transport" ])
     end
   end
+
+  describe "POST /api/categories" do
+    after do
+      Category.where(name: "hidden_corruption_expenses").delete_all
+      Category.where(name: @oversized_category_name).delete_all if @oversized_category_name.present?
+    end
+
+    it "creates a category and makes it visible through the API" do
+      post "/api/categories",
+           params: { category: { name: "hidden_corruption_expenses" } },
+           as: :json
+
+      expect(response).to have_http_status(:created)
+
+      get "/api/categories"
+
+      json = JSON.parse(response.body)
+      expect(json.map { |category| category["name"] }).to include("hidden_corruption_expenses")
+    end
+
+    it "rejects category names longer than 100 characters" do
+      @oversized_category_name = Faker::Lorem.characters(number: 101)
+
+      post "/api/categories",
+           params: { category: { name: @oversized_category_name } },
+           as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      error_json = JSON.parse(response.body)
+      expect(error_json["errors"]).not_to be_empty
+
+      get "/api/categories"
+
+      json = JSON.parse(response.body)
+      expect(json.map { |category| category["name"] }).not_to include(@oversized_category_name)
+    end
+  end
 end
