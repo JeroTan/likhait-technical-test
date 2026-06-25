@@ -2,9 +2,9 @@
  * Custom hook for managing expense form state and validation
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ExpenseFormData } from "../types";
-import { formatDate } from "../utils/expenseUtils";
+import { formatDate, todayInputValue } from "../utils/expenseUtils";
 
 interface UseExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -49,9 +49,36 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       newErrors.date = "Date is required";
     }
 
+    console.log(formData.date)
+    if(formData.date && (new Date().getTime() < new Date(formData.date).getTime() ) ){
+      newErrors.date = "Dates must not be from future. Or else you will be debt in no time. ≧◉◡◉≦"
+      setFormData(prev=>{
+        return {...prev,
+          date: todayInputValue()
+        }
+      });
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
+
+  // Dev notes: This is just to get things done with the form date. Future devs please continue making it available to other fields and is also modular. This needs something like if first time open, do not run the validation.
+  useEffect(()=>{
+    if(formData.date && (new Date().getTime() < new Date(formData.date).getTime() ) ){
+      setErrors(prev=>{
+        return {
+          ...prev,
+          date: "Dates must not be from the future. Or else, you will be in debt in no time. ≧◉◡◉≦",
+        }
+      })
+      setFormData(prev=>{
+        return {...prev,
+          date: todayInputValue()
+        }
+      });
+    }
+  }, [formData.date]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

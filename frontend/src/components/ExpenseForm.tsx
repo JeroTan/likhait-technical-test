@@ -27,6 +27,8 @@ export function ExpenseForm({
       onSubmit,
     });
 
+    console.log(formData, errors, "HERERER")
+
   const [categoryListFetching, categoryList] = useCategoryFetching();
 
   const formStyle: React.CSSProperties = {

@@ -66,3 +66,17 @@ export function sortExpenseByDate(order: "asc" | "desc" = "desc", data:Expense[]
     return order === "asc" ? dateA - dateB : dateB - dateA;
   });
 }
+
+
+/**
+ * 
+ * @description get the current date in input format
+ */
+export function todayInputValue() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
