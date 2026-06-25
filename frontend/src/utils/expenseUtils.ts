@@ -50,3 +50,33 @@ export function groupExpensesByDay(expenses: Expense[]) {
 
   return grouped;
 }
+
+/**
+ * @description Sorts an array of expenses by date in ascending or descending order.
+ * @param order - The order to sort the expenses. Default is "desc".
+ * @param data - The array of expenses to be sorted.
+ * @returns - The sorted array of expenses.
+ * @example 
+ * sortExpenseByDate("asc", expenses);
+ */
+export function sortExpenseByDate(order: "asc" | "desc" = "desc", data:Expense[]) {
+  return [...data].sort((a, b) => {
+    const dateA = new Date(a.date).getTime();
+    const dateB = new Date(b.date).getTime();
+    return order === "asc" ? dateA - dateB : dateB - dateA;
+  });
+}
+
+
+/**
+ * 
+ * @description get the current date in input format
+ */
+export function todayInputValue() {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
