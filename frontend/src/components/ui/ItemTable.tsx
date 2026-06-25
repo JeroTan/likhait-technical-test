@@ -3,7 +3,7 @@
  */
 
 import React from "react";
-import { COLORS } from "../constants/colors";
+import { COLORS } from "../../constants/colors";
 
 interface Column {
   key: string;

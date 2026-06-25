@@ -4,7 +4,7 @@
 
 import { useCategoryForm } from "../hooks/useCategoryForm";
 import { Category, CategoryFormData } from "../types";
-import { Button, TextField } from "../vibes";
+import { Button, TextField } from "../components/ui";
 
 interface CategoryFormProps {
   initialData?: Partial<CategoryFormData>;

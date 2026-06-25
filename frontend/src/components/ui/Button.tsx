@@ -3,7 +3,7 @@
  */
 
 import React from "react";
-import { COLORS } from "../constants/colors";
+import { COLORS } from "../../constants/colors";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "danger" | "success" | "ghost";

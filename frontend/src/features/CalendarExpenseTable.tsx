@@ -3,13 +3,13 @@
  */
 
 import React, { useState } from "react";
-import { Expense, ExpenseFormData } from "../types";
-import { formatCurrency, formatDate, sortExpenseByDate } from "../utils/expenseUtils";
-import { getCategoryEmoji } from "../constants/categoryEmojis";
-import { COLORS } from "../constants/colors";
-import { Button, Modal, Pagination } from "../vibes";
+import { Expense, ExpenseFormData } from "../types.ts";
+import { formatCurrency, formatDate, sortExpenseByDate } from "../utils/expenseUtils.ts";
+import { getCategoryEmoji } from "../constants/categoryEmojis.ts";
+import { COLORS } from "../constants/colors.ts";
+import { Button, Modal, Pagination } from "../components/ui/index.ts";
 import { ExpenseForm } from "./ExpenseForm.tsx";
-import { deleteExpense, updateExpense } from "../services/api";
+import { deleteExpense, updateExpense } from "../services/api.ts";
 
 interface CalendarExpenseTableProps {
   expenses: Expense[];

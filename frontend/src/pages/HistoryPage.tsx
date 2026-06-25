@@ -1,15 +1,15 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { getExpenses, createExpense, createCategory } from "../services/api";
 import { CategoryFormData, Expense, ExpenseFormData } from "../types";
-import YearNavigation from "../components/YearNavigation";
-import { MonthNavigation } from "../components/MonthNavigation";
-import CategoryBreakdown from "../components/CategoryBreakdown";
-import { CalendarExpenseTable } from "../components/CalendarExpenseTable";
-import { ExpenseForm } from "../components/ExpenseForm";
-import { Modal, Button } from "../vibes";
+import YearNavigation from "../features/YearNavigation";
+import { MonthNavigation } from "../features/MonthNavigation";
+import CategoryBreakdown from "../features/CategoryBreakdown";
+import { CalendarExpenseTable } from "../features/CalendarExpenseTable";
+import { ExpenseForm } from "../features/ExpenseForm";
+import { Modal, Button } from "../components/ui";
 import { COLORS } from "../constants/colors";
 import { Plus } from "lucide-react"
-import { CategoryForm } from "../components/CategoryForm";
+import { CategoryForm } from "../features/CategoryForm";
 
 const HistoryPage: React.FC = () => {
   const [expenses, setExpenses] = useState<Expense[]>([]);

@@ -4,7 +4,7 @@
 
 import React from "react";
 import { ExpenseFormData } from "../types";
-import { TextField, SelectBox, Button } from "../vibes";
+import { TextField, SelectBox, Button } from "../components/ui";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 import { useCategoryFetching } from "../hooks/useCategoryFetching";
 
