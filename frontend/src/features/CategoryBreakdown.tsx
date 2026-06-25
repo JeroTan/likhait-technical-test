@@ -1,6 +1,7 @@
 import React from "react";
 import { CATEGORY_EMOJIS } from "../constants/categoryEmojis";
 import { COLORS } from "../constants/colors";
+import { useCategoryFetching } from "../hooks/useCategoryFetching";
 
 interface CategoryData {
   category: string;
@@ -20,6 +21,26 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
   totalCount,
 }) => {
   const [isCollapsed, setIsCollapsed] = React.useState(true);
+  const [categoryFetching, categoryList] = useCategoryFetching();
+
+  const displayedCategories = React.useMemo(() => {
+    if (categoryFetching || categoryList.length === 0) {
+      return categories;
+    }
+
+    const categoryTotals = new Map(
+      categories.map((category) => [category.category, category]),
+    );
+
+    return categoryList
+      .map((categoryName) => categoryTotals.get(categoryName))
+      .filter((category): category is CategoryData => Boolean(category))
+      .sort((a, b) => b.amount - a.amount);
+  }, [categories, categoryFetching, categoryList]);
+
+  const getCategoryIcon = (categoryName: string) => (
+    CATEGORY_EMOJIS[categoryName] || categoryName.trim().charAt(0).toUpperCase()
+  );
 
   const formatAmount = (amount: number) => {
     return `$${amount.toFixed(2)}`;
@@ -182,7 +203,7 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
 
       {!isCollapsed && (
         <div style={listStyle}>
-          {categories.map((category) => (
+          {displayedCategories.map((category) => (
             <div
               key={category.category}
               style={itemStyle}
@@ -199,9 +220,7 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
               }}
             >
               <div style={itemInfoStyle}>
-                <span style={itemIconStyle}>
-                  {CATEGORY_EMOJIS[category.category] || "📊"}
-                </span>
+                <span style={itemIconStyle}>{getCategoryIcon(category.category)}</span>
                 <div style={itemDetailsStyle}>
                   <div style={itemNameStyle}>{category.category}</div>
                   <div style={itemCountStyle}>
