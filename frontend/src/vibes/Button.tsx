@@ -6,7 +6,7 @@ import React from "react";
 import { COLORS } from "../constants/colors";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "danger" | "success";
+  variant?: "primary" | "secondary" | "danger" | "success" | "ghost";
   size?: "small" | "medium" | "large";
   fullWidth?: boolean;
 }
@@ -20,6 +20,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const getVariantStyles = () => {
+    // @ FOR FUTURE: Consider refactoring this using CVA or cn(); combined with TailwindCSS
     switch (variant) {
       case "primary":
         return {
@@ -44,6 +45,12 @@ export function Button({
           backgroundColor: COLORS.success,
           color: "white",
           border: "none",
+        };
+      case "ghost":
+        return {
+          backgroundColor: "transparent",
+          color: COLORS.text.primary,
+          border: `1px solid ${COLORS.border}`,
         };
     }
   };

@@ -1,0 +1,77 @@
+import { useState } from "react";
+import { Category, CategoryFormData, } from "../types";
+
+interface UseCategoryFormProps {
+  initialData?: Partial<Category>;
+  onSubmit: (data: CategoryFormData) => Promise<void>;
+}
+
+export function useCategoryForm({ initialData, onSubmit }: UseCategoryFormProps) {
+  const [formData, setFormData] = useState<CategoryFormData>({
+    name: "",
+  });
+
+  const [errors, setErrors] = useState<Partial<CategoryFormData>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (field: keyof CategoryFormData, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    // Clear error for this field when user starts typing
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: Partial<CategoryFormData> = {};
+
+    if (!formData.name ) {
+      newErrors.name = "Name is required";
+    }
+
+    if(!formData.name && formData.name.length >= 100){
+      newErrors.name = "Character length must be below 100"
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await onSubmit(formData);
+      // Reset form on success
+      setFormData({
+        name: "",
+      });
+      setErrors({});
+    } catch (error) {
+      console.error("Form submission error:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const resetForm = () => {
+    setFormData({
+      name: "",
+    });
+    setErrors({});
+  };
+
+  return {
+    formData,
+    errors,
+    isSubmitting,
+    handleChange,
+    handleSubmit,
+    resetForm,
+  };
+}
