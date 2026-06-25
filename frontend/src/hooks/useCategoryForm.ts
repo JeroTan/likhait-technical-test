@@ -29,7 +29,7 @@ export function useCategoryForm({ initialData, onSubmit }: UseCategoryFormProps)
       newErrors.name = "Name is required";
     }
 
-    if(!formData.name && formData.name.length >= 100){
+    if(formData.name && formData.name.length >= 100){
       newErrors.name = "Character length must be below 100"
     }
 
