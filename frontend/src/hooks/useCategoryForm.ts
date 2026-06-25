@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Category, CategoryFormData, } from "../types";
+import { CategoryFormData, } from "../types";
 
 interface UseCategoryFormProps {
-  initialData?: Partial<Category>;
+  initialData?: Partial<CategoryFormData>;
   onSubmit: (data: CategoryFormData) => Promise<void>;
 }
 
 export function useCategoryForm({ initialData, onSubmit }: UseCategoryFormProps) {
   const [formData, setFormData] = useState<CategoryFormData>({
-    name: "",
+    name: initialData?.name || "",
   });
 
   const [errors, setErrors] = useState<Partial<CategoryFormData>>({});
