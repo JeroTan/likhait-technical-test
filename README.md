@@ -3,7 +3,7 @@
 
 # Technical Assessment
 
-## Overview
+## Background
 
 Welcome to the technical assessment phase of our recruitment process. This take-home examination is designed to evaluate your coding standards, problem-solving skills, and ability to navigate an existing codebase.
 
@@ -80,7 +80,6 @@ A full-stack expense tracking application with calendar-based visualization for 
 - [Database Operations](#database-operations)
 - [Environment Configuration](#environment-configuration)
 - [Contributing](#contributing)
-- [Technical Assessment](#technical-assessment)
 
 ## Overview
 
